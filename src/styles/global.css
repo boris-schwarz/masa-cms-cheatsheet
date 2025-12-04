@@ -123,7 +123,7 @@
 		--theme-special: var(--theme-color-75);
 		
 		/* Подсветка синтаксиса rehype-pretty-code */
-		pre code span {
+		pre code:not(.hljs) span {
 			color: var(--shiki-light) !important;
 			font-style: var(--shiki-light-font-style) !important;
 			font-weight: var(--shiki-light-font-weight) !important;
@@ -185,7 +185,7 @@
 		--theme-special: hsl(var(--hue) var(--saturation) 0% / 0.150);
 
 		/* Подсветка синтаксиса */
-		pre code span {
+		pre code:not(.hljs) span {
 			color: var(--shiki-dark) !important;
 			font-style: var(--shiki-dark-font-style) !important;
 			font-weight: var(--shiki-dark-font-weight) !important;

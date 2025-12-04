@@ -1,0 +1,166 @@
+<!DOCTYPE html><html class="overflow-x-hidden grid scroll-pt-20 scroll-smooth font-sans text-textColor text-xl md:text-base antialiased" lang="en-GB"> <head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><title>Masa CMS Cheatsheet</title><link href="/icon.svg" rel="icon" type="image/svg+xml"><link rel="icon" href="/favicon-32x32.png" type="image/png"><link href="/icons/apple-touch-icon.png" rel="apple-touch-icon"><link href="/manifest.webmanifest" rel="manifest"><link href="http://astrocitrus.artemkutsan.pp.ua/" rel="canonical"><meta content="Masa CMS Cheatsheet" name="title"><meta content="Frequently used code snippets for Masa CMS" name="description"><meta content="emotions media solutions gmbh" name="author"><meta content="" name="theme-color"><meta content="website" property="og:type"><meta content="Home" property="og:title"><meta content="Frequently used code snippets for Masa CMS" property="og:description"><meta content="http://astrocitrus.artemkutsan.pp.ua/" property="og:url"><meta content="Masa CMS Cheatsheet" property="og:site_name"><meta content="en_GB" property="og:locale"><meta content="http://astrocitrus.artemkutsan.pp.ua/social-card.png" property="og:image"><meta content="1200" property="og:image:width"><meta content="630" property="og:image:height"><meta content="summary_large_image" property="twitter:card"><meta content="http://astrocitrus.artemkutsan.pp.ua/" property="twitter:url"><meta content="Home" property="twitter:title"><meta content="Frequently used code snippets for Masa CMS" property="twitter:description"><meta content="http://astrocitrus.artemkutsan.pp.ua/social-card.png" property="twitter:image"><link href="/sitemap-index.xml" rel="sitemap"><link href="/rss.xml" rel="alternate" title="Masa CMS Cheatsheet" type="application/rss+xml"><meta content="Astro v5.1.2" name="generator"><style>.copy-btn[data-astro-cid-enelrze6].copied{background:linear-gradient(to right,#22c55e,#16a34a)}
+</style>
+<link rel="stylesheet" href="/_astro/index.BeFQxYMT.css">
+<style>[data-astro-image]{width:100%;height:auto;-o-object-fit:var(--fit);object-fit:var(--fit);-o-object-position:var(--pos);object-position:var(--pos);aspect-ratio:var(--w) / var(--h)}[data-astro-image=responsive]{max-width:calc(var(--w) * 1px);max-height:calc(var(--h) * 1px)}[data-astro-image=fixed]{width:calc(var(--w) * 1px);height:calc(var(--h) * 1px)}
+</style><script type="module" src="/_astro/page.V2R8AmkL.js"></script></head> <body class="min-w-4xl relative m-auto min-h-screen w-full max-w-6xl grow bg-bgColor"> <script>
+	const lightModePref = window.matchMedia("(prefers-color-scheme: light)");
+
+	function getUserPref() {
+		const storedTheme = typeof localStorage !== "undefined" && localStorage.getItem("theme");
+		return storedTheme || (lightModePref.matches ? "light" : "dark");
+	}
+
+	function setTheme(newTheme) {
+		if (newTheme !== "light" && newTheme !== "dark") {
+			return console.warn(
+				`Invalid theme value '${newTheme}' received. Expected 'light' or 'dark'.`,
+			);
+		}
+
+		const root = document.documentElement;
+
+		// root already set to newTheme, exit early
+		if (newTheme === root.getAttribute("data-theme")) {
+			return;
+		}
+
+		root.setAttribute("data-theme", newTheme);
+
+		const colorThemeMetaTag = document.querySelector("meta[name='theme-color']");
+		const bgColor = getComputedStyle(document.body).getPropertyValue("--theme-bg");
+		colorThemeMetaTag.setAttribute("content", `hsl(${bgColor})`);
+		if (typeof localStorage !== "undefined") {
+			localStorage.setItem("theme", newTheme);
+		}
+	}
+
+	// initial setup
+	setTheme(getUserPref());
+
+	// View Transitions hook to restore theme
+	document.addEventListener("astro:after-swap", () => setTheme(getUserPref()));
+
+	// listen for theme-change custom event, fired in src/components/ThemeToggle.astro
+	document.addEventListener("theme-change", (e) => {
+		setTheme(e.detail.theme);
+	});
+
+	// listen for prefers-color-scheme change.
+	lightModePref.addEventListener("change", (e) => setTheme(e.matches ? "light" : "dark"));
+</script> <a class="sr-only focus:not-sr-only focus:fixed focus:start-1 focus:top-1.5" href="#main">skip to content
+</a> <!-- Background --> <div class="fixed top-0 left-1/2 -ml-[50vw] min-h-screen w-screen pointer-events-none blur-2xl"> <div class="absolute top-[-90%] right-[25%] w-[75%] h-full bg-gradient-to-b from-blue-300 via-pink-300 to-transparent rounded-full opacity-40 dark:opacity-5"></div> <div class="absolute top-[-90%] left-[25%] w-[75%] h-full bg-gradient-to-b from-blue-300 via-pink-300 to-transparent rounded-full opacity-40 dark:opacity-5"></div> <div class="absolute top-[-85%] right-[25%] w-[55%] h-full bg-gradient-to-b from-purple-300 via-blue-300 to-transparent rounded-full opacity-40 dark:opacity-5"></div> <div class="absolute top-[-85%] left-[25%] w-[55%] h-full bg-gradient-to-b from-indigo-300 via-orange-300 to-transparent rounded-full opacity-40 dark:opacity-5"></div> <div class="absolute top-[-75%] left-[-25%] w-[65%] h-full bg-gradient-to-b from-blue-300 via-pink-300 to-transparent rounded-full opacity-30 dark:opacity-5"></div> <div class="absolute top-[-75%] right-[-25%] w-[65%] h-full bg-gradient-to-b from-purple-300 via-blue-300 to-transparent rounded-full opacity-30 dark:opacity-5"></div> <div class="absolute top-[-85%] left-[-30%] w-[85%] h-full bg-gradient-to-b from-indigo-300 via-orange-300 to-transparent rounded-full opacity-60 dark:opacity-5"></div> <div class="absolute top-[-85%] right-[-30%] w-[85%] h-full bg-gradient-to-b from-orange-300 via-indigo-300 to-transparent rounded-full opacity-60 dark:opacity-5"></div> </div> <div class="relative flex min-h-screen w-full"> <!-- Sidebar for Docs Series -->  <!-- Main container for the page content --> <div id="container" class="min-w-3xl relative m-auto max-w-4xl grow"> <div class="m-auto grid min-h-screen md:grid-rows-[auto_auto_1fr] px-4 md:px-8 md:pt-4"> <main id="main" class="relative flex-grow mt-32 md:mt-[3.5rem]">  <section class="max-w-xl mx-auto relative py-8"> <div class="w-full text-center"> <div class="flex items-center justify-center gap-3"> <span class="title text-3xl bg-gradient-to-r from-accent-two/85 via-accent-one/85 to-accent-two/85 dark:from-accent-two dark:via-accent-one dark:to-accent-two bg-clip-text text-transparent">Masa CMS Cheatsheet</span> <theme-toggle class="sticky top-0"> <button class="sticky top-0 flex h-8 w-8 items-center justify-center rounded-lg drop-shadow-[0px_1.5px_1.5px_rgba(0,0,0,0.175)] hover:text-accent-two" type="button"> <span class="sr-only">Dark Theme</span> <svg width="1em" height="1em" aria-hidden="true" class="absolute start-1/2 top-1/2 h-6 w-6 -translate-x-1/2 -translate-y-1/2 scale-100 opacity-100 transition-all dark:scale-0 dark:opacity-0" focusable="false" data-icon="solar:sun-bold">   <symbol id="ai:solar:sun-bold" viewBox="0 0 24 24"><path fill="currentColor" d="M18 12a6 6 0 1 1-12 0a6 6 0 0 1 12 0"/><path fill="currentColor" fill-rule="evenodd" d="M12 1.25a.75.75 0 0 1 .75.75v1a.75.75 0 0 1-1.5 0V2a.75.75 0 0 1 .75-.75M4.399 4.399a.75.75 0 0 1 1.06 0l.393.392a.75.75 0 0 1-1.06 1.061l-.393-.393a.75.75 0 0 1 0-1.06m15.202 0a.75.75 0 0 1 0 1.06l-.393.393a.75.75 0 0 1-1.06-1.06l.393-.393a.75.75 0 0 1 1.06 0M1.25 12a.75.75 0 0 1 .75-.75h1a.75.75 0 0 1 0 1.5H2a.75.75 0 0 1-.75-.75m19 0a.75.75 0 0 1 .75-.75h1a.75.75 0 0 1 0 1.5h-1a.75.75 0 0 1-.75-.75m-2.102 6.148a.75.75 0 0 1 1.06 0l.393.393a.75.75 0 1 1-1.06 1.06l-.393-.393a.75.75 0 0 1 0-1.06m-12.296 0a.75.75 0 0 1 0 1.06l-.393.393a.75.75 0 1 1-1.06-1.06l.392-.393a.75.75 0 0 1 1.061 0M12 20.25a.75.75 0 0 1 .75.75v1a.75.75 0 0 1-1.5 0v-1a.75.75 0 0 1 .75-.75" clip-rule="evenodd"/></symbol><use href="#ai:solar:sun-bold"></use>  </svg> <svg width="1em" height="1em" aria-hidden="true" class="absolute start-1/2 top-1/2 h-6 w-6 -translate-x-1/2 -translate-y-1/2 scale-0 opacity-0 transition-all dark:scale-100 dark:opacity-100" focusable="false" data-icon="solar:moon-bold">   <symbol id="ai:solar:moon-bold" viewBox="0 0 24 24"><path fill="currentColor" d="M12 22c5.523 0 10-4.477 10-10c0-.463-.694-.54-.933-.143a6.5 6.5 0 1 1-8.924-8.924C12.54 2.693 12.463 2 12 2C6.477 2 2 6.477 2 12s4.477 10 10 10"/></symbol><use href="#ai:solar:moon-bold"></use>  </svg> </button> </theme-toggle> <script type="module">function t(){return document.documentElement.getAttribute("data-theme")==="dark"}class c extends HTMLElement{connectedCallback(){const e=this.querySelector("button");e.setAttribute("role","switch"),e.setAttribute("aria-checked",String(t())),e.addEventListener("click",()=>{let n=new CustomEvent("theme-change",{detail:{theme:t()?"light":"dark"}});document.dispatchEvent(n),e.setAttribute("aria-checked",String(t()))})}}customElements.define("theme-toggle",c);
+//# sourceMappingURL=ThemeToggle.astro_astro_type_script_index_0_lang.CCszHLtS.js.map</script> </div> <p class="mt-4 mb-6 text-lg font-medium">Frequently used code snippets for Masa CMS</p> <div class="space-y-6 text-left"> <div class="snippet-container bg-special-lighter rounded-lg p-4 shadow-lg" data-astro-cid-enelrze6> <div class="flex items-center justify-between mb-2" data-astro-cid-enelrze6> <h3 class="text-xl font-semibold bg-gradient-to-r from-accent-one to-accent-two bg-clip-text text-transparent" data-astro-cid-enelrze6>Add user to user group</h3> <span class="text-xs px-2 py-1 rounded bg-special-lightest opacity-70" data-astro-cid-enelrze6>CFScript</span> </div> <p class="text-sm mb-3 opacity-80" data-astro-cid-enelrze6>Loads or creates a user group and adds a user to it</p> <pre class="bg-bgColor rounded-md p-3 overflow-x-auto text-sm mb-3" data-astro-cid-enelrze6><code class="hljs language-javascript" data-astro-cid-enelrze6>local.userGroup = application.serviceFactory.getBean(&quot;user&quot;).loadBy(
+	groupname = &quot;Standarduser&quot;,
+	siteId = m.event(&quot;siteId&quot;)
+);
+
+if (local.userGroup.getIsNew()) {
+  local.userGroup.setSiteID(m.event(&quot;siteId&quot;));
+  local.userGroup.setGroupname(&quot;Standarduser&quot;);
+  local.userGroup.setIsPublic(1);
+  local.userGroup.setType(1);
+  local.userGroup.save();
+}
+
+local.user.setGroupId(local.userGroup.getUserId(), true);</code></pre> <div class="flex justify-center" data-astro-cid-enelrze6> <button class="mt-2 copy-btn relative flex items-center justify-center px-4 py-1.5 rounded-lg shadow-lg hover:brightness-110 transition-all bg-gradient-to-r from-accent-one to-accent-two" data-code="local.userGroup = application.serviceFactory.getBean(&#34;user&#34;).loadBy(
+	groupname = &#34;Standarduser&#34;,
+	siteId = m.event(&#34;siteId&#34;)
+);
+
+if (local.userGroup.getIsNew()) {
+  local.userGroup.setSiteID(m.event(&#34;siteId&#34;));
+  local.userGroup.setGroupname(&#34;Standarduser&#34;);
+  local.userGroup.setIsPublic(1);
+  local.userGroup.setType(1);
+  local.userGroup.save();
+}
+
+local.user.setGroupId(local.userGroup.getUserId(), true);" data-astro-cid-enelrze6> <span class="text-bgColor font-semibold text-xs" data-astro-cid-enelrze6>Copy</span> </button> </div> </div> <script type="module" src="/_astro/Snippet.astro_astro_type_script_index_0_lang.B6ZP9ila.js"></script> <div class="snippet-container bg-special-lighter rounded-lg p-4 shadow-lg" data-astro-cid-enelrze6> <div class="flex items-center justify-between mb-2" data-astro-cid-enelrze6> <h3 class="text-xl font-semibold bg-gradient-to-r from-accent-one to-accent-two bg-clip-text text-transparent" data-astro-cid-enelrze6>Admin rendering events</h3> <span class="text-xs px-2 py-1 rounded bg-special-lightest opacity-70" data-astro-cid-enelrze6>Markdown</span> </div> <p class="text-sm mb-3 opacity-80" data-astro-cid-enelrze6>All possible combinations for admin rendering event hooks</p> <pre class="bg-bgColor rounded-md p-3 overflow-x-auto text-sm mb-3" data-astro-cid-enelrze6><code class="hljs language-markdown" data-astro-cid-enelrze6>on{type}{tab}{top|bottom}Render
+on{type}{subtype}{tab}{top|bottom}Render
+
+# Examples
+* onPageTabBasicTopRender
+* onFolderNewsTabCategorizationBottomRender
+
+# type
+This is your regular type, e.g. `Page`
+
+# subtype (optional)
+This is your regular type, e.g. `Default`
+
+# top / bottom
+Implies wether the code is inserted at the top or the bottom of the tab
+
+# tab
+tabBasic
+tabSEO
+tabAdvanced
+tabCategorization
+tabExtendedAttributes
+tabLayoutObjects
+tabListDisplayOptions
+tabMobile
+tabPublishing
+tabTags
+tabUsagereport</code></pre> <div class="flex justify-center" data-astro-cid-enelrze6> <button class="mt-2 copy-btn relative flex items-center justify-center px-4 py-1.5 rounded-lg shadow-lg hover:brightness-110 transition-all bg-gradient-to-r from-accent-one to-accent-two" data-code="on{type}{tab}{top|bottom}Render
+on{type}{subtype}{tab}{top|bottom}Render
+
+# Examples
+* onPageTabBasicTopRender
+* onFolderNewsTabCategorizationBottomRender
+
+# type
+This is your regular type, e.g. `Page`
+
+# subtype (optional)
+This is your regular type, e.g. `Default`
+
+# top / bottom
+Implies wether the code is inserted at the top or the bottom of the tab
+
+# tab
+tabBasic
+tabSEO
+tabAdvanced
+tabCategorization
+tabExtendedAttributes
+tabLayoutObjects
+tabListDisplayOptions
+tabMobile
+tabPublishing
+tabTags
+tabUsagereport" data-astro-cid-enelrze6> <span class="text-bgColor font-semibold text-xs" data-astro-cid-enelrze6>Copy</span> </button> </div> </div>  <div class="snippet-container bg-special-lighter rounded-lg p-4 shadow-lg" data-astro-cid-enelrze6> <div class="flex items-center justify-between mb-2" data-astro-cid-enelrze6> <h3 class="text-xl font-semibold bg-gradient-to-r from-accent-one to-accent-two bg-clip-text text-transparent" data-astro-cid-enelrze6>Check if password is correct</h3> <span class="text-xs px-2 py-1 rounded bg-special-lightest opacity-70" data-astro-cid-enelrze6>CFML</span> </div> <p class="text-sm mb-3 opacity-80" data-astro-cid-enelrze6>Validates a password against the stored BCrypt hash in <code class="px-1.5 py-0.5 text-sm font-mono bg-bgColor rounded">dbo.tUsers</code></p> <pre class="bg-bgColor rounded-md p-3 overflow-x-auto text-sm mb-3" data-astro-cid-enelrze6><code class="hljs language-xml" data-astro-cid-enelrze6>&lt;cfquery name=&quot;local.userData&quot;&gt;
+	SELECT
+	  userName,
+	  password
+	FROM
+	  tUsers
+	WHERE
+	  (userName = &lt;cfqueryparam value=&quot;#m.currentUser(&#39;userName&#39;)#&quot; cfsqltype=&quot;cf_sql_varchar&quot;&gt;)
+&lt;/cfquery&gt;
+&lt;cfset local.isPasswordCorrect = application.utility.checkBCryptHash(form.password, local.userData.password)&gt;</code></pre> <div class="flex justify-center" data-astro-cid-enelrze6> <button class="mt-2 copy-btn relative flex items-center justify-center px-4 py-1.5 rounded-lg shadow-lg hover:brightness-110 transition-all bg-gradient-to-r from-accent-one to-accent-two" data-code="
+	SELECT
+	  userName,
+	  password
+	FROM
+	  tUsers
+	WHERE
+	  (userName = )
+
+" data-astro-cid-enelrze6> <span class="text-bgColor font-semibold text-xs" data-astro-cid-enelrze6>Copy</span> </button> </div> </div>  <div class="snippet-container bg-special-lighter rounded-lg p-4 shadow-lg" data-astro-cid-enelrze6> <div class="flex items-center justify-between mb-2" data-astro-cid-enelrze6> <h3 class="text-xl font-semibold bg-gradient-to-r from-accent-one to-accent-two bg-clip-text text-transparent" data-astro-cid-enelrze6>Check if user is in user group</h3> <span class="text-xs px-2 py-1 rounded bg-special-lightest opacity-70" data-astro-cid-enelrze6>CFScript</span> </div> <p class="text-sm mb-3 opacity-80" data-astro-cid-enelrze6>Checks if the current user belongs to a specific group</p> <pre class="bg-bgColor rounded-md p-3 overflow-x-auto text-sm mb-3" data-astro-cid-enelrze6><code class="hljs language-javascript" data-astro-cid-enelrze6>m.currentUser().isInGroup(&quot;Standarduser&quot;)</code></pre> <div class="flex justify-center" data-astro-cid-enelrze6> <button class="mt-2 copy-btn relative flex items-center justify-center px-4 py-1.5 rounded-lg shadow-lg hover:brightness-110 transition-all bg-gradient-to-r from-accent-one to-accent-two" data-code="m.currentUser().isInGroup(&#34;Standarduser&#34;)" data-astro-cid-enelrze6> <span class="text-bgColor font-semibold text-xs" data-astro-cid-enelrze6>Copy</span> </button> </div> </div>  <div class="snippet-container bg-special-lighter rounded-lg p-4 shadow-lg" data-astro-cid-enelrze6> <div class="flex items-center justify-between mb-2" data-astro-cid-enelrze6> <h3 class="text-xl font-semibold bg-gradient-to-r from-accent-one to-accent-two bg-clip-text text-transparent" data-astro-cid-enelrze6>Disable Masa-cache</h3> <span class="text-xs px-2 py-1 rounded bg-special-lightest opacity-70" data-astro-cid-enelrze6>CFScript</span> </div> <p class="text-sm mb-3 opacity-80" data-astro-cid-enelrze6>Removes the current site from the Masa cache</p> <pre class="bg-bgColor rounded-md p-3 overflow-x-auto text-sm mb-3" data-astro-cid-enelrze6><code class="hljs language-javascript" data-astro-cid-enelrze6>request.cacheItem = false;</code></pre> <div class="flex justify-center" data-astro-cid-enelrze6> <button class="mt-2 copy-btn relative flex items-center justify-center px-4 py-1.5 rounded-lg shadow-lg hover:brightness-110 transition-all bg-gradient-to-r from-accent-one to-accent-two" data-code="request.cacheItem = false;" data-astro-cid-enelrze6> <span class="text-bgColor font-semibold text-xs" data-astro-cid-enelrze6>Copy</span> </button> </div> </div>  <div class="snippet-container bg-special-lighter rounded-lg p-4 shadow-lg" data-astro-cid-enelrze6> <div class="flex items-center justify-between mb-2" data-astro-cid-enelrze6> <h3 class="text-xl font-semibold bg-gradient-to-r from-accent-one to-accent-two bg-clip-text text-transparent" data-astro-cid-enelrze6>Filter by <span class="font-mono">active</span> and <span class="font-mono">display</span></h3> <span class="text-xs px-2 py-1 rounded bg-special-lightest opacity-70" data-astro-cid-enelrze6>SQL</span> </div> <p class="text-sm mb-3 opacity-80" data-astro-cid-enelrze6>When filtering a SQL-query by <code class="px-1.5 py-0.5 text-sm font-mono bg-bgColor rounded">dbo.tContent.active</code> and <code class="px-1.5 py-0.5 text-sm font-mono bg-bgColor rounded">dbo.tContent.display</code>, this is the correct approach</p> <pre class="bg-bgColor rounded-md p-3 overflow-x-auto text-sm mb-3" data-astro-cid-enelrze6><code class="hljs language-sql" data-astro-cid-enelrze6>AND tContent.active = 1
+AND (
+	tContent.display = 1
+	OR (
+		tContent.display = 2
+		AND tContent.displayStart &lt;= GETDATE()
+		AND (tContent.displayStop &gt;= GETDATE() OR tContent.displayStop is NULL)
+	)
+)</code></pre> <div class="flex justify-center" data-astro-cid-enelrze6> <button class="mt-2 copy-btn relative flex items-center justify-center px-4 py-1.5 rounded-lg shadow-lg hover:brightness-110 transition-all bg-gradient-to-r from-accent-one to-accent-two" data-code="AND tContent.active = 1
+AND (
+	tContent.display = 1
+	OR (
+		tContent.display = 2
+		AND tContent.displayStart = GETDATE() OR tContent.displayStop is NULL)
+	)
+)" data-astro-cid-enelrze6> <span class="text-bgColor font-semibold text-xs" data-astro-cid-enelrze6>Copy</span> </button> </div> </div>  <div class="snippet-container bg-special-lighter rounded-lg p-4 shadow-lg" data-astro-cid-enelrze6> <div class="flex items-center justify-between mb-2" data-astro-cid-enelrze6> <h3 class="text-xl font-semibold bg-gradient-to-r from-accent-one to-accent-two bg-clip-text text-transparent" data-astro-cid-enelrze6>Get <span class="font-mono">imageUrl</span> for an extended attribute</h3> <span class="text-xs px-2 py-1 rounded bg-special-lightest opacity-70" data-astro-cid-enelrze6>CFScript</span> </div> <p class="text-sm mb-3 opacity-80" data-astro-cid-enelrze6>Gets the URL for an image stored in an extended attribute</p> <pre class="bg-bgColor rounded-md p-3 overflow-x-auto text-sm mb-3" data-astro-cid-enelrze6><code class="hljs language-javascript" data-astro-cid-enelrze6>m.getURLForImage(m.content(&quot;my_extended_image_attribute&quot;))</code></pre> <div class="flex justify-center" data-astro-cid-enelrze6> <button class="mt-2 copy-btn relative flex items-center justify-center px-4 py-1.5 rounded-lg shadow-lg hover:brightness-110 transition-all bg-gradient-to-r from-accent-one to-accent-two" data-code="m.getURLForImage(m.content(&#34;my_extended_image_attribute&#34;))" data-astro-cid-enelrze6> <span class="text-bgColor font-semibold text-xs" data-astro-cid-enelrze6>Copy</span> </button> </div> </div>  <div class="snippet-container bg-special-lighter rounded-lg p-4 shadow-lg" data-astro-cid-enelrze6> <div class="flex items-center justify-between mb-2" data-astro-cid-enelrze6> <h3 class="text-xl font-semibold bg-gradient-to-r from-accent-one to-accent-two bg-clip-text text-transparent" data-astro-cid-enelrze6>Get <span class="font-mono">topId</span> of current content</h3> <span class="text-xs px-2 py-1 rounded bg-special-lightest opacity-70" data-astro-cid-enelrze6>CFScript</span> </div> <p class="text-sm mb-3 opacity-80" data-astro-cid-enelrze6>Gets the <code class="px-1.5 py-0.5 text-sm font-mono bg-bgColor rounded">topId</code> of the current content</p> <pre class="bg-bgColor rounded-md p-3 overflow-x-auto text-sm mb-3" data-astro-cid-enelrze6><code class="hljs language-javascript" data-astro-cid-enelrze6>m.getTopID()</code></pre> <div class="flex justify-center" data-astro-cid-enelrze6> <button class="mt-2 copy-btn relative flex items-center justify-center px-4 py-1.5 rounded-lg shadow-lg hover:brightness-110 transition-all bg-gradient-to-r from-accent-one to-accent-two" data-code="m.getTopID()" data-astro-cid-enelrze6> <span class="text-bgColor font-semibold text-xs" data-astro-cid-enelrze6>Copy</span> </button> </div> </div>  <div class="snippet-container bg-special-lighter rounded-lg p-4 shadow-lg" data-astro-cid-enelrze6> <div class="flex items-center justify-between mb-2" data-astro-cid-enelrze6> <h3 class="text-xl font-semibold bg-gradient-to-r from-accent-one to-accent-two bg-clip-text text-transparent" data-astro-cid-enelrze6>Get assigned categories</h3> <span class="text-xs px-2 py-1 rounded bg-special-lightest opacity-70" data-astro-cid-enelrze6>CFScript</span> </div> <p class="text-sm mb-3 opacity-80" data-astro-cid-enelrze6>Returns an iterator of categories assigned to the current content</p> <pre class="bg-bgColor rounded-md p-3 overflow-x-auto text-sm mb-3" data-astro-cid-enelrze6><code class="hljs language-javascript" data-astro-cid-enelrze6>m.content().getCategoriesIterator();</code></pre> <div class="flex justify-center" data-astro-cid-enelrze6> <button class="mt-2 copy-btn relative flex items-center justify-center px-4 py-1.5 rounded-lg shadow-lg hover:brightness-110 transition-all bg-gradient-to-r from-accent-one to-accent-two" data-code="m.content().getCategoriesIterator();" data-astro-cid-enelrze6> <span class="text-bgColor font-semibold text-xs" data-astro-cid-enelrze6>Copy</span> </button> </div> </div>  <div class="snippet-container bg-special-lighter rounded-lg p-4 shadow-lg" data-astro-cid-enelrze6> <div class="flex items-center justify-between mb-2" data-astro-cid-enelrze6> <h3 class="text-xl font-semibold bg-gradient-to-r from-accent-one to-accent-two bg-clip-text text-transparent" data-astro-cid-enelrze6>Get camel-case</h3> <span class="text-xs px-2 py-1 rounded bg-special-lightest opacity-70" data-astro-cid-enelrze6>CFScript</span> </div> <p class="text-sm mb-3 opacity-80" data-astro-cid-enelrze6>Converts a string to camelCase using Masa's utility bean</p> <pre class="bg-bgColor rounded-md p-3 overflow-x-auto text-sm mb-3" data-astro-cid-enelrze6><code class="hljs language-javascript" data-astro-cid-enelrze6>m.getBean(&quot;utility&quot;).setCamelback(&quot;Mein normaler Text&quot;)</code></pre> <div class="flex justify-center" data-astro-cid-enelrze6> <button class="mt-2 copy-btn relative flex items-center justify-center px-4 py-1.5 rounded-lg shadow-lg hover:brightness-110 transition-all bg-gradient-to-r from-accent-one to-accent-two" data-code="m.getBean(&#34;utility&#34;).setCamelback(&#34;Mein normaler Text&#34;)" data-astro-cid-enelrze6> <span class="text-bgColor font-semibold text-xs" data-astro-cid-enelrze6>Copy</span> </button> </div> </div>  <div class="snippet-container bg-special-lighter rounded-lg p-4 shadow-lg" data-astro-cid-enelrze6> <div class="flex items-center justify-between mb-2" data-astro-cid-enelrze6> <h3 class="text-xl font-semibold bg-gradient-to-r from-accent-one to-accent-two bg-clip-text text-transparent" data-astro-cid-enelrze6>Get domain by <span class="font-mono">siteId</span></h3> <span class="text-xs px-2 py-1 rounded bg-special-lightest opacity-70" data-astro-cid-enelrze6>CFScript</span> </div> <p class="text-sm mb-3 opacity-80" data-astro-cid-enelrze6>Gets the domain for the provided <code class="px-1.5 py-0.5 text-sm font-mono bg-bgColor rounded">siteId</code></p> <pre class="bg-bgColor rounded-md p-3 overflow-x-auto text-sm mb-3" data-astro-cid-enelrze6><code class="hljs language-javascript" data-astro-cid-enelrze6>application.settingsManager.getSite(&quot;default&quot;).getDomain();</code></pre> <div class="flex justify-center" data-astro-cid-enelrze6> <button class="mt-2 copy-btn relative flex items-center justify-center px-4 py-1.5 rounded-lg shadow-lg hover:brightness-110 transition-all bg-gradient-to-r from-accent-one to-accent-two" data-code="application.settingsManager.getSite(&#34;default&#34;).getDomain();" data-astro-cid-enelrze6> <span class="text-bgColor font-semibold text-xs" data-astro-cid-enelrze6>Copy</span> </button> </div> </div>  <div class="snippet-container bg-special-lighter rounded-lg p-4 shadow-lg" data-astro-cid-enelrze6> <div class="flex items-center justify-between mb-2" data-astro-cid-enelrze6> <h3 class="text-xl font-semibold bg-gradient-to-r from-accent-one to-accent-two bg-clip-text text-transparent" data-astro-cid-enelrze6>Get kebab-case</h3> <span class="text-xs px-2 py-1 rounded bg-special-lightest opacity-70" data-astro-cid-enelrze6>CFScript</span> </div> <p class="text-sm mb-3 opacity-80" data-astro-cid-enelrze6>Converts a string to kebab-case using <code class="px-1.5 py-0.5 text-sm font-mono bg-bgColor rounded">createCSSHook()</code></p> <pre class="bg-bgColor rounded-md p-3 overflow-x-auto text-sm mb-3" data-astro-cid-enelrze6><code class="hljs language-javascript" data-astro-cid-enelrze6>m.createCSSHook(&quot;Mein normaler Text&quot;)</code></pre> <div class="flex justify-center" data-astro-cid-enelrze6> <button class="mt-2 copy-btn relative flex items-center justify-center px-4 py-1.5 rounded-lg shadow-lg hover:brightness-110 transition-all bg-gradient-to-r from-accent-one to-accent-two" data-code="m.createCSSHook(&#34;Mein normaler Text&#34;)" data-astro-cid-enelrze6> <span class="text-bgColor font-semibold text-xs" data-astro-cid-enelrze6>Copy</span> </button> </div> </div>  <div class="snippet-container bg-special-lighter rounded-lg p-4 shadow-lg" data-astro-cid-enelrze6> <div class="flex items-center justify-between mb-2" data-astro-cid-enelrze6> <h3 class="text-xl font-semibold bg-gradient-to-r from-accent-one to-accent-two bg-clip-text text-transparent" data-astro-cid-enelrze6>Get Masa-scope</h3> <span class="text-xs px-2 py-1 rounded bg-special-lightest opacity-70" data-astro-cid-enelrze6>CFScript</span> </div> <p class="text-sm mb-3 opacity-80" data-astro-cid-enelrze6>Initializes the Masa-scope with the provided <code class="px-1.5 py-0.5 text-sm font-mono bg-bgColor rounded">siteId</code></p> <pre class="bg-bgColor rounded-md p-3 overflow-x-auto text-sm mb-3" data-astro-cid-enelrze6><code class="hljs language-javascript" data-astro-cid-enelrze6>m = application.serviceFactory.getBean(&quot;$&quot;).init(&quot;default&quot;);</code></pre> <div class="flex justify-center" data-astro-cid-enelrze6> <button class="mt-2 copy-btn relative flex items-center justify-center px-4 py-1.5 rounded-lg shadow-lg hover:brightness-110 transition-all bg-gradient-to-r from-accent-one to-accent-two" data-code="m = application.serviceFactory.getBean(&#34;$&#34;).init(&#34;default&#34;);" data-astro-cid-enelrze6> <span class="text-bgColor font-semibold text-xs" data-astro-cid-enelrze6>Copy</span> </button> </div> </div>  <div class="snippet-container bg-special-lighter rounded-lg p-4 shadow-lg" data-astro-cid-enelrze6> <div class="flex items-center justify-between mb-2" data-astro-cid-enelrze6> <h3 class="text-xl font-semibold bg-gradient-to-r from-accent-one to-accent-two bg-clip-text text-transparent" data-astro-cid-enelrze6>Get plugin configuration</h3> <span class="text-xs px-2 py-1 rounded bg-special-lightest opacity-70" data-astro-cid-enelrze6>CFScript</span> </div> <p class="text-sm mb-3 opacity-80" data-astro-cid-enelrze6>Retrieves a plugin configuration setting</p> <pre class="bg-bgColor rounded-md p-3 overflow-x-auto text-sm mb-3" data-astro-cid-enelrze6><code class="hljs language-javascript" data-astro-cid-enelrze6>application.pluginManager.getConfig(&quot;Interclinic&quot;).getSetting(&quot;MasterSiteID&quot;)</code></pre> <div class="flex justify-center" data-astro-cid-enelrze6> <button class="mt-2 copy-btn relative flex items-center justify-center px-4 py-1.5 rounded-lg shadow-lg hover:brightness-110 transition-all bg-gradient-to-r from-accent-one to-accent-two" data-code="application.pluginManager.getConfig(&#34;Interclinic&#34;).getSetting(&#34;MasterSiteID&#34;)" data-astro-cid-enelrze6> <span class="text-bgColor font-semibold text-xs" data-astro-cid-enelrze6>Copy</span> </button> </div> </div>  <div class="snippet-container bg-special-lighter rounded-lg p-4 shadow-lg" data-astro-cid-enelrze6> <div class="flex items-center justify-between mb-2" data-astro-cid-enelrze6> <h3 class="text-xl font-semibold bg-gradient-to-r from-accent-one to-accent-two bg-clip-text text-transparent" data-astro-cid-enelrze6>Get site configuration</h3> <span class="text-xs px-2 py-1 rounded bg-special-lightest opacity-70" data-astro-cid-enelrze6>CFScript</span> </div> <p class="text-sm mb-3 opacity-80" data-astro-cid-enelrze6>Retrieves a site configuration value using <code class="px-1.5 py-0.5 text-sm font-mono bg-bgColor rounded">siteConfig()</code></p> <pre class="bg-bgColor rounded-md p-3 overflow-x-auto text-sm mb-3" data-astro-cid-enelrze6><code class="hljs language-javascript" data-astro-cid-enelrze6>m.siteConfig(&quot;siteLocale&quot;)</code></pre> <div class="flex justify-center" data-astro-cid-enelrze6> <button class="mt-2 copy-btn relative flex items-center justify-center px-4 py-1.5 rounded-lg shadow-lg hover:brightness-110 transition-all bg-gradient-to-r from-accent-one to-accent-two" data-code="m.siteConfig(&#34;siteLocale&#34;)" data-astro-cid-enelrze6> <span class="text-bgColor font-semibold text-xs" data-astro-cid-enelrze6>Copy</span> </button> </div> </div>  <div class="snippet-container bg-special-lighter rounded-lg p-4 shadow-lg" data-astro-cid-enelrze6> <div class="flex items-center justify-between mb-2" data-astro-cid-enelrze6> <h3 class="text-xl font-semibold bg-gradient-to-r from-accent-one to-accent-two bg-clip-text text-transparent" data-astro-cid-enelrze6>Set custom Masa-scope key</h3> <span class="text-xs px-2 py-1 rounded bg-special-lightest opacity-70" data-astro-cid-enelrze6>CFScript</span> </div> <p class="text-sm mb-3 opacity-80" data-astro-cid-enelrze6>Sets a custom key-value pair in the Masa scope</p> <pre class="bg-bgColor rounded-md p-3 overflow-x-auto text-sm mb-3" data-astro-cid-enelrze6><code class="hljs language-javascript" data-astro-cid-enelrze6>m.setCustomMuraScopeKey(&quot;name&quot;, &quot;value&quot;)</code></pre> <div class="flex justify-center" data-astro-cid-enelrze6> <button class="mt-2 copy-btn relative flex items-center justify-center px-4 py-1.5 rounded-lg shadow-lg hover:brightness-110 transition-all bg-gradient-to-r from-accent-one to-accent-two" data-code="m.setCustomMuraScopeKey(&#34;name&#34;, &#34;value&#34;)" data-astro-cid-enelrze6> <span class="text-bgColor font-semibold text-xs" data-astro-cid-enelrze6>Copy</span> </button> </div> </div>   </div> </div> </section>  </main> <p class="text-lg font-medium text-textColor mt-8 mb-2">Add your own?</p> <ul class="list-disc list-inside space-y-1 text-base text-textColor/80"> <li>Add a new markdown file in <code class="px-1.5 py-0.5 text-sm font-mono bg-bgColor rounded border border-textColor/10">src/content/snippets</code></li> <li>Run <code class="px-1.5 py-0.5 text-sm font-mono bg-bgColor rounded border border-textColor/10">npm run build</code> in your terminal</li> <li>Push to remote</li> </ul> <footer class="semibold mt-auto flex w-full flex-col items-center justify-center gap-y-2 pb-4 pt-8 text-center align-top text-accent sm:flex-row sm:justify-between sm:text-sm"> <div class="me-0 font-semibold sm:me-4">
+&copy; 2025 emotions media solutions gmbh </div> <a href="https://astro.build/themes/details/astro-citrus/" target="_blank" class="me-0 sm:me-4">🚀 Astro Citrus</a> </footer> </div> </div> </div> </body></html>

@@ -1,0 +1,92 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+  code: string;
+  language: "html" | "css" | "javascript" | "cfml" | "cfscript" | "java" | "sql" | "text" | "markdown";
+}
+
+const { title, description, code, language } = Astro.props;
+
+// Language display names and syntax highlighting colors
+const languageConfig = {
+  html: { name: "HTML", language: "html" },
+  css: { name: "CSS", language: "css" },
+  javascript: { name: "JavaScript", language: "javascript" },
+  cfscript: { name: "CFScript", language: "javascript" },
+  cfml: { name: "CFML", language: "xml" },
+  java: { name: "Java", language: "java" },
+  sql: { name: "SQL", language: "sql" },
+  text: { name: "Plain Text", language: "text" },
+  markdown: { name: "Markdown", language: "markdown" },
+};
+
+const config = languageConfig[language];
+const backtick = "`";
+const formattedTitle = title?.replace(new RegExp(`${backtick}([^${backtick}]+)${backtick}`, "g"), '<span class="font-mono">$1</span>');
+const formattedDescription = description?.replace(new RegExp(`${backtick}([^${backtick}]+)${backtick}`, "g"), '<code class="px-1.5 py-0.5 text-sm font-mono bg-bgColor rounded">$1</code>');
+---
+
+<div class="snippet-container bg-special-lighter rounded-lg p-4 shadow-lg">
+  <div class="flex items-center justify-between mb-2">
+    {formattedTitle && <h3 class="text-xl font-semibold bg-gradient-to-r from-accent-one to-accent-two bg-clip-text text-transparent" set:html={formattedTitle} />}
+    <span class="text-xs px-2 py-1 rounded bg-special-lightest opacity-70">{config.name}</span>
+  </div>
+  {formattedDescription && <p class="text-sm mb-3 opacity-80" set:html={formattedDescription} />}
+  <pre class="bg-bgColor rounded-md p-3 overflow-x-auto text-sm mb-3"><code class={`hljs language-${config.language}`}>{code}</code></pre>
+  <div class="flex justify-center">
+    <button class="mt-2 copy-btn relative flex items-center justify-center px-4 py-1.5 rounded-lg shadow-lg hover:brightness-110 transition-all bg-gradient-to-r from-accent-one to-accent-two" data-code={code.replace(/<[^>]*>/g, "")}>
+      <span class="text-bgColor font-semibold text-xs">Copy</span>
+    </button>
+  </div>
+</div>
+
+<script>
+  import hljs from "highlight.js/lib/core";
+  import javascript from "highlight.js/lib/languages/javascript";
+  import css from "highlight.js/lib/languages/css";
+  import xml from "highlight.js/lib/languages/xml";
+  import java from "highlight.js/lib/languages/java";
+  import sql from "highlight.js/lib/languages/sql";
+  import text from "highlight.js/lib/languages/plaintext";
+  import markdown from "highlight.js/lib/languages/markdown";
+
+  // Register languages
+  hljs.registerLanguage("javascript", javascript);
+  hljs.registerLanguage("css", css);
+  hljs.registerLanguage("html", xml);
+  hljs.registerLanguage("xml", xml);
+  hljs.registerLanguage("java", java);
+  hljs.registerLanguage("sql", sql);
+  hljs.registerLanguage("text", text);
+  hljs.registerLanguage("markdown", markdown);
+
+  // Highlight all code blocks
+  document.querySelectorAll("pre code").forEach((block) => {
+    hljs.highlightElement(block as HTMLElement);
+  });
+
+  // Copy button functionality
+  document.querySelectorAll(".copy-btn").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const code = btn.getAttribute("data-code") || "";
+      await navigator.clipboard.writeText(code);
+      const span = btn.querySelector("span");
+      if (span) {
+        const original = span.textContent;
+        span.textContent = "Copied";
+        btn.classList.add("copied");
+        setTimeout(() => {
+          span.textContent = original;
+          btn.classList.remove("copied");
+        }, 2000);
+      }
+    });
+  });
+</script>
+
+<style>
+  .copy-btn.copied {
+    background: linear-gradient(to right, #22c55e, #16a34a);
+  }
+</style>

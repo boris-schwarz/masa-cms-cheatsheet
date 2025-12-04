@@ -25,6 +25,7 @@ import {
 
 // https://astro.build/config
 export default defineConfig({
+  outDir: "./wwwroot",
   image: {
     domains: ["webmention.io"],
   },

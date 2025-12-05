@@ -4,6 +4,9 @@ description: "All possible combinations for admin rendering event hooks"
 language: "markdown"
 ---
 
+onContent{tab}{top|bottom}Render
+onBaseDefault{tab}{top|bottom}Render
+onBase{subtype}{tab}{top|bottom}Render
 on{type}{tab}{top|bottom}Render
 on{type}{subtype}{tab}{top|bottom}Render
 
